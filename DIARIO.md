@@ -2,9 +2,9 @@
 
 Voci brevi, la più recente in cima.
 
-## 2026-12-04 — Tolto il −30% di lancio; guida « cambiare squadra » in bozza
+## 2026-12-04 — Tolto il −30% di lancio; guida « cambiare squadra » pubblicata
 Danilo: niente prezzo di lancio, prezzi pieni 45/160/280 €, incontri a pagamento da gennaio 2027. Riquadro e FAQ tolti e ripubblicati.
-Bozza `guide/figlia-vuole-cambiare-squadra-pallavolo.md` (stato bozza): esce solo col suo ok. Kit consulenze in `../consulenze/`.
+Bozza `guide/figlia-vuole-cambiare-squadra-pallavolo.md` pubblicata col suo ok (online, 200). Kit consulenze in `../consulenze/`.
 
 ## 2026-11-16 — Dalla vecchia mappa (2026-11-16)
 
