@@ -15,7 +15,7 @@ faq:
   - d: Quanto dura un percorso di mental coaching?
     r: Di solito tra 6 e 8 incontri da 50 minuti, uno ogni una o due settimane, quindi due o tre mesi. Lo decidiamo insieme nel primo incontro, in base all'obiettivo. Si può interrompere in qualsiasi momento.
   - d: Quanto costa?
-    r: Il colloquio di 20 minuti è gratuito. Un incontro singolo costa 45 euro, il percorso da 4 incontri 160 euro e quello da 8 incontri 280 euro, online o in presenza. Per le prime 5 famiglie c'è un prezzo di lancio con il 30% in meno.
+    r: Il colloquio di 20 minuti è gratuito. Un incontro singolo costa 45 euro, il percorso da 4 incontri 160 euro e quello da 8 incontri 280 euro, online o in presenza.
   - d: Il mental coach lavora anche con i ragazzi?
     r: Sì, dai 12 anni. Con le atlete e gli atleti minorenni si parte sempre da un colloquio con un genitore, e serve il loro sì oltre al consenso firmato della famiglia.
   - d: Il mental coaching online funziona?
@@ -106,10 +106,6 @@ Un obiettivo, una routine da portare in campo, il diario su Atleta360.
 **280 €** · 8 incontri (35 € l'uno)
 
 Il percorso completo, con l'incontro finale insieme al genitore e un riepilogo scritto dei progressi.
-:::
-
-:::nota
-**Prezzo di lancio.** Sono all'inizio di questo lavoro e preferisco dirlo chiaramente: per le **prime 5 famiglie** i percorsi costano il **30% in meno** (Primo set 112 €, Partita intera 196 €). In cambio, a fine percorso, ti chiedo un parere scritto su com'è andata, solo se sei d'accordo.
 :::
 
 :::barre
