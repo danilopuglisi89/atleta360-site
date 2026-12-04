@@ -4,34 +4,34 @@ stato: bozza
 slug: figlia-vuole-cambiare-squadra-pallavolo
 titolo: Mia figlia vuole cambiare squadra di pallavolo: come gestire i mesi che mancano
 titoloSeo: Cambiare squadra di pallavolo: guida per genitori
-descrizione: Entra sapendo che al primo errore la tolgono e vuole cambiare squadra? Cosa può fare un genitore nei mesi che mancano, cosa evitare e come preparare il passaggio.
+descrizione: Tua figlia vuole cambiare squadra di pallavolo? Cosa può fare un genitore nei mesi che mancano, cosa evitare e come preparare il passaggio.
 parolaChiave: cambiare squadra pallavolo
-sommario: Si allena con voglia, ma alla partita arriva già spenta perché sa che al primo errore esce. Ha deciso di cambiare squadra. Come aiutarla a vivere bene i mesi che mancano e ad arrivare pronta al passaggio.
+sommario: Ha deciso che l'anno prossimo vuole giocare altrove. Come aiutarla a vivere bene il tempo che manca, senza smettere di crescere, e ad arrivare pronta al passaggio.
 data: 2026-12-04
 faq:
-  - d: Posso chiedere all'allenatrice perché la toglie al primo errore?
-    r: Meglio chiedere cosa le serve per giocare di più e come la vede in squadra. Il «perché la togli» mette l'allenatrice sulla difensiva e non cambia le scelte di campo, che restano sue.
+  - d: Posso chiedere all'allenatore perché mia figlia gioca poco?
+    r: Meglio chiedere cosa le serve per giocare di più e come la vede in squadra. Il «perché gioca poco» mette l'allenatore sulla difensiva e non cambia le scelte di campo, che restano sue.
   - d: Conviene cambiare squadra a metà stagione o aspettare l'estate?
     r: Dipende da lei e dalle regole di tesseramento della vostra federazione o del vostro ente, che vanno chieste alla società nuova prima di decidere. Spesso finire la stagione con un obiettivo personale rende il passaggio più sereno.
   - d: E se nella squadra nuova gioca ancora meno?
     r: In una squadra più forte all'inizio può succedere. Mettetelo in conto prima, insieme: l'obiettivo del passaggio è crescere, non solo giocare di più subito.
 ---
 
-Si allena con voglia, in palestra è la prima ad arrivare. Ma alla partita arriva già spenta: sa che se entra e sbaglia la prima palla, torna in panchina. Intanto vede compagne che sbagliano di continuo e restano in campo. A un certo punto ti dice: «A marzo voglio cambiare squadra».
+Il gruppo non le piace più, o gioca poco, o sente di non crescere quanto vorrebbe. La pallavolo le piace ancora, ma la squadra no. A un certo punto te lo dice chiaramente: «Voglio cambiare squadra».
 
-Se ti ritrovi in questa scena, la prima cosa da sapere è che **il problema in campo non aspetta marzo**: ogni partita da qui ad allora conta, per come gioca e per come arriverà alla squadra nuova.
+Spesso il cambio non si può fare subito: c'è da finire la stagione, aspettare i provini, capire le regole. La prima cosa da sapere è che **il tempo che manca non è tempo perso**: ogni partita da qui ad allora conta, per come gioca e per come arriverà alla squadra nuova.
 
-## Perché «se sbaglio esco» pesa così tanto
+## Perché aspettare il cambio può pesare
 
-Nella pallavolo ogni errore diventa un punto per l'altra squadra, e lo vedono tutti. Se in più la ragazza sa che il primo errore costa il posto, smette di giocare per fare punto e comincia a **giocare per non sbagliare**: braccia rigide in ricezione, battuta «di sicurezza», nessun attacco forte.
+Quando una ragazza ha già deciso di andarsene, rischia di giocare i mesi che mancano con la testa altrove. Nella pallavolo ogni errore diventa un punto per l'altra squadra, e lo vedono tutti: se in più sente di dover dimostrare qualcosa a ogni pallone, smette di giocare per fare punto e comincia a **giocare per non sbagliare**: braccia rigide in ricezione, battuta «di sicurezza», nessun attacco forte.
 
-Il paradosso è che così sbaglia di più. E la convinzione «al primo errore sono fuori» diventa vera.
+Il paradosso è che così sbaglia di più, e arriva al provino con meno fiducia di quella che merita.
 
 ## Cosa può fare un genitore nei mesi che mancano
 
-### Non mettere l'allenatrice sotto processo a casa
+### Non mettere l'allenatore sotto processo a casa
 
-Anche se le sue scelte ti sembrano ingiuste, le critiche a cena hanno due effetti: tua figlia entra in campo con un giudice in più nella testa, e il rapporto con l'allenatrice peggiora proprio nei mesi in cui deve ancora giocarci insieme. Puoi riconoscere quello che prova («capisco che ti pesi») senza dare un verdetto sull'allenatrice.
+Anche se le sue scelte ti sembrano ingiuste, le critiche a cena hanno due effetti: tua figlia entra in campo con un giudice in più nella testa, e il rapporto con l'allenatore peggiora proprio nei mesi in cui deve ancora lavorarci insieme. Puoi riconoscere quello che prova («capisco che ti pesi») senza dare un verdetto su di lui o su di lei.
 
 ### Sposta l'obiettivo dal «non sbagliare» a qualcosa che dipende da lei
 
@@ -39,17 +39,17 @@ Anche se le sue scelte ti sembrano ingiuste, le critiche a cena hanno due effett
 
 ### Aiutala a prepararsi a entrare anche per un solo punto
 
-Chi entra sapendo di poter uscire subito ha bisogno di un piano per i primi secondi: un respiro, una parola-chiave tecnica («palla alta al centro», «braccia ferme»), la prima palla giocata con decisione. Può provarlo in allenamento ogni volta che entra in una partitella.
+Chi gioca poco entra spesso a freddo, magari per una sola battuta, e ha bisogno di un piano per i primi secondi: un respiro, una parola-chiave tecnica («palla alta al centro», «braccia ferme»), la prima palla giocata con decisione. Può provarlo in allenamento ogni volta che entra in una partitella.
 
-### Se parli con l'allenatrice, parla della persona
+### Se parli con l'allenatore, parla della persona
 
-Un colloquio in privato può essere utile, ma sulla persona e non sul minutaggio: come la vede in squadra, cosa le chiede per giocare di più, come puoi aiutarla a casa. Le scelte di campo restano sue.
+Un colloquio in privato può essere utile, ma sulla persona e non sul minutaggio: come la vede in squadra, cosa le serve per crescere, come puoi aiutarla a casa. Le scelte di campo restano sue.
 
 ### Usa i mesi per preparare il passaggio
 
 - Chiedi alla società nuova **come e quando fanno i provini** e come funzionano tesseramento e trasferimento nella vostra federazione o ente: le regole cambiano a seconda della categoria e del campionato.
 - Aiutala a **scrivere cosa cerca** nella squadra nuova (allenare la tecnica? giocare di più? un gruppo diverso?): serve a scegliere bene e a non rimanere delusa.
-- Lascia che sia una **decisione presa a mente fredda**, non la sera di una brutta partita. Se a febbraio ci ripensa, va bene lo stesso.
+- Lascia che sia una **decisione presa a mente fredda**, non la sera di una brutta partita. Se tra qualche mese ci ripensa, va bene lo stesso.
 
 :::cta
 
