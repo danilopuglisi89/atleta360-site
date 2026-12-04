@@ -1,6 +1,6 @@
 ---
 tipo: guida
-stato: bozza
+stato: pubblicato
 slug: figlia-vuole-cambiare-squadra-pallavolo
 titolo: Mia figlia vuole cambiare squadra di pallavolo: come gestire i mesi che mancano
 titoloSeo: Cambiare squadra di pallavolo: guida per genitori
