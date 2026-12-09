@@ -224,6 +224,7 @@ const cta = (p) => `
     <p class="esito" role="status" aria-live="polite"></p>
   </form>
   <p class="cta-alt">Oppure: <a href="mailto:info@danilopuglisi.com">info@danilopuglisi.com</a> · +39 377 087 0217</p>
+  <p class="cta-prenota">Hai già deciso? <a href="/prenota">Prenota direttamente il primo incontro</a>: scegli giorno e ora dal calendario.</p>
 </section>`;
 
 /* L'invito breve dove il testo ha ":::cta": un pulsante che porta al modulo. */
@@ -282,6 +283,7 @@ ${BOZZE ? '<div class="bozza">Anteprima per l\'approvazione: questa pagina non �
   <nav aria-label="Sezioni">
     <a href="/mental-coach-pallavolo">Mental coach</a>
     <a href="/guide">Guide</a>
+    <a href="/prenota">Prenota</a>
     <a href="/mental-coach-pallavolo#contatto" class="nav-cta">Colloquio gratuito</a>
   </nav>
 </header>
@@ -289,7 +291,7 @@ ${corpo}
 ${pagina === "servizio" ? '<a class="barra-fissa" href="#contatto">Colloquio gratuito · 20 min</a>' : ""}
 <footer class="piede">
   <p><strong>Atleta360</strong> · Danilo Puglisi, mental coach e formatore · Carrara (MS)</p>
-  <p>Esperto di settore · Regione Toscana n° 531 · <a href="mailto:info@danilopuglisi.com">info@danilopuglisi.com</a> · <a href="/#privacy">Privacy</a></p>
+  <p>Esperto di settore · Regione Toscana n° 531 · <a href="mailto:info@danilopuglisi.com">info@danilopuglisi.com</a> · <a href="/prenota">Prenota un incontro</a> · <a href="/#privacy">Privacy</a></p>
   <p class="piccolo">Il mental coaching non è una prestazione sanitaria né psicologica e non sostituisce il parere di un medico o di uno psicologo. Professione non organizzata in ordini o collegi, esercitata ai sensi della Legge 14 gennaio 2013, n. 4.</p>
 </footer>
 <script src="/contenuti/traccia.js" defer></script>
@@ -320,6 +322,7 @@ function eroe(p) {
         <div class="eroe-azioni">
           <a class="bottone bottone-auto" href="#contatto">Prenota il colloquio gratuito</a>
           <a class="link-wa" href="${linkWa(p)}" target="_blank" rel="noopener">oppure scrivimi su WhatsApp</a>
+          <a class="link-wa" href="/prenota">oppure prenota subito un incontro</a>
         </div>
         <ul class="rassicura"><li>20 minuti, gratis</li><li>Online o in presenza</li><li>Nessun impegno</li></ul>
       </div>

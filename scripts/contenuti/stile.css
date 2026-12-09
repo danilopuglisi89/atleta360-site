@@ -77,6 +77,8 @@ th { background: #EEF1F8; color: var(--navy); font-weight: 600; }
 .esito.ok { color: #9BE7B9; }
 .esito.errore { color: #FFB4B4; }
 .cta-alt { font-size: 15px; margin: 16px 0 0; color: rgba(255,255,255,.8); }
+.cta-prenota { font-size: 15px; margin: 10px 0 0; color: rgba(255,255,255,.8); }
+.cta-prenota a { color: var(--arancio); font-weight: 700; }
 .esca { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 
 .correlate ul, .elenco-guide { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
