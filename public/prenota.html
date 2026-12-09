@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Prenota un incontro · Atleta360</title>
+<meta name="claude:search" content="Pagina di prenotazione per incontri di mental coaching nella pallavolo. Vista settimanale in stile calendario con orari liberi cliccabili, pensata per lo smartphone; toccando un orario si sceglie il percorso, online o in presenza, e si inseriscono i dati. Simile a una pagina di appuntamenti tipo Calendly o Google Calendar.">
+<meta name="description" content="Prenota un incontro di mental coaching per pallavoliste con Danilo Puglisi: 50 minuti, online o in presenza a Massa-Carrara. Scegli l'orario libero dal calendario.">
+<link rel="canonical" href="https://atleta-360.com/prenota">
+<link rel="icon" type="image/png" href="/logo-icona.png">
+<meta name="theme-color" content="#0A1650">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Prenota un incontro di mental coaching · Atleta360">
+<meta property="og:description" content="50 minuti, online o a Massa-Carrara. Scegli l'orario libero e prenota dal telefono.">
+<meta property="og:image" content="https://atleta-360.com/og-image.jpg">
+<meta property="og:url" content="https://atleta-360.com/prenota">
+<style>
+  /* VOICE: calma, sportiva, fiduciosa. IDEA: il tabellone degli allenamenti della palestra.
+     PICTURE: la griglia della settimana è la figura. COLOUR: navy Atleta360, arancio come unico accento.
+     TYPE: Space Grotesk per titoli e numeri, Inter per il resto. LAYOUT: una colonna, griglia a tutta larghezza. */
+  @font-face{font-family:Inter;font-weight:400;font-display:swap;src:url(/fonts-prenota/inter-400.woff2) format("woff2")}
+  @font-face{font-family:Inter;font-weight:600;font-display:swap;src:url(/fonts-prenota/inter-600.woff2) format("woff2")}
+  @font-face{font-family:Inter;font-weight:700;font-display:swap;src:url(/fonts-prenota/inter-700.woff2) format("woff2")}
+  @font-face{font-family:"Space Grotesk";font-weight:700;font-display:swap;src:url(/fonts-prenota/space-grotesk-700.woff2) format("woff2")}
+  :root{
+    color-scheme:light;
+    --navy:#0A1650; --navy-2:#17297A; --notte:#060B26; --arancio:#FF7A18; --arancio-scuro:#C4560A; --arancio-chiaro:#FFF2E8;
+    --fondo:#F4F6FB; --bianco:#fff; --grigio:#6B7590; --linea:#E2E6F0; --testo:#121A33; --ok:#1F9D55;
+    --tit:"Space Grotesk",Inter,system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;min-width:0}
+  html,body{background:var(--fondo);color:var(--testo);font:16px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+  body{overflow-x:clip}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+  button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--arancio);outline-offset:2px}
+  .app{max-width:760px;margin:0 auto;min-height:100svh;display:flex;flex-direction:column;background:var(--bianco)}
+
+  /* testata */
+  header{background:radial-gradient(120% 90% at 100% 0,var(--navy-2) 0,var(--navy) 55%,var(--notte) 100%);color:#fff;padding:16px 18px 20px;padding-top:calc(16px + env(safe-area-inset-top))}
+  .top{display:flex;align-items:center;justify-content:space-between}
+  .top img{height:26px;width:auto;display:block}
+  .top a{font-size:13px;color:rgba(255,255,255,.75);text-decoration:none}
+  .coach{display:flex;gap:14px;align-items:center;margin-top:18px}
+  .coach img{width:56px;height:56px;border-radius:50%;object-fit:cover;border:2px solid var(--arancio);flex:none}
+  h1{font-family:var(--tit);font-size:clamp(24px,6.4vw,32px);line-height:1.08;letter-spacing:-.3px;text-wrap:balance}
+  .chi{font-size:14px;color:rgba(255,255,255,.75);margin-top:3px}
+  .info{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+  .info span{font-size:13px;font-weight:600;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);border-radius:20px;padding:5px 11px;white-space:nowrap}
+  .info span b{color:var(--arancio)}
+
+  /* barra settimana */
+  .barra{position:sticky;top:0;z-index:5;background:var(--bianco);border-bottom:1px solid var(--linea);display:flex;align-items:center;gap:4px;padding:8px 8px;height:60px}
+  .freccia{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--navy)}
+  .freccia svg{width:22px;height:22px}
+  .freccia:active{background:var(--fondo)}
+  .freccia:disabled{opacity:.22;cursor:default}
+  .mese{flex:1;text-align:center;font-family:var(--tit);font-weight:700;font-size:17px;text-transform:capitalize;color:var(--navy)}
+  .oggi{font-size:13px;font-weight:700;border:1.5px solid var(--linea);border-radius:20px;padding:0 14px;height:36px;color:var(--navy)}
+  .oggi:disabled{opacity:.4;cursor:default}
+
+  /* griglia settimanale */
+  .griglia-box{flex:1;touch-action:pan-y;transition:opacity .15s}
+  .griglia-box.cambia{opacity:.35}
+  .intest{display:grid;border-bottom:1px solid var(--linea);position:sticky;top:60px;z-index:4;background:var(--bianco)}
+  .intest>div{text-align:center;padding:8px 0 7px}
+  .gs{font-size:11px;font-weight:700;color:var(--grigio);text-transform:uppercase;letter-spacing:.5px}
+  .gn{font-size:19px;font-weight:700;width:34px;height:34px;line-height:34px;margin:2px auto 0;border-radius:50%;color:var(--navy)}
+  .intest .oggi-col .gs{color:var(--arancio)}
+  .intest .oggi-col .gn{background:var(--arancio);color:#fff}
+  .intest .chiuso .gn{color:#B9C0D2}
+  .corpo{display:grid;padding:10px 0 4px}
+  .ora{font-size:11px;font-weight:600;color:var(--grigio);text-align:right;padding-right:6px;transform:translateY(-8px);height:58px;font-variant-numeric:tabular-nums}
+  .cella{border-left:1px solid var(--linea);border-top:1px solid var(--linea);height:58px;padding:3px}
+  .stacco{grid-column:1/-1;height:16px;background:repeating-linear-gradient(90deg,var(--linea) 0 6px,transparent 6px 12px) center/100% 1px no-repeat}
+  .slot{width:100%;height:100%;border-radius:9px;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums}
+  .slot.libero{background:var(--arancio-chiaro);color:var(--arancio-scuro);border:1.5px solid var(--arancio);box-shadow:0 2px 0 rgba(255,122,24,.18);transition:transform .1s,background .1s}
+  .slot.libero:active,.slot.libero.scelto{transform:scale(.94);background:var(--arancio);color:#fff}
+  .slot.occupato{background:repeating-linear-gradient(135deg,#F0F2F7 0 6px,#E7EAF1 6px 12px);cursor:default}
+  .vuoto-sett{padding:48px 20px;text-align:center;color:var(--grigio)}
+  .vuoto-sett button{margin-top:14px;color:var(--arancio-scuro);font-weight:700;min-height:44px}
+  .legenda{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;font-size:12px;color:var(--grigio);padding:14px 12px 4px}
+  .legenda i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:6px}
+  .carica{padding:56px 0;text-align:center;color:var(--grigio)}
+  .rotella{width:28px;height:28px;border:3px solid var(--linea);border-top-color:var(--arancio);border-radius:50%;margin:0 auto 10px;animation:gira .8s linear infinite}
+  @keyframes gira{to{transform:rotate(360deg)}}
+
+  /* percorsi e piede */
+  .percorsi{padding:22px 18px 8px;border-top:8px solid var(--fondo);margin-top:14px}
+  .percorsi h2{font-family:var(--tit);font-size:19px;color:var(--navy);margin-bottom:10px}
+  .p-riga{display:flex;align-items:baseline;gap:10px;padding:11px 0;border-bottom:1px solid var(--linea)}
+  .p-riga:last-child{border:0}
+  .p-riga b{font-weight:700}
+  .p-riga span{font-size:13px;color:var(--grigio)}
+  .p-riga em{margin-left:auto;font-style:normal;font-family:var(--tit);font-weight:700;color:var(--navy);white-space:nowrap}
+  .p-nota{font-size:13px;color:var(--grigio);margin-top:8px}
+  footer{padding:18px 18px calc(24px + env(safe-area-inset-bottom));font-size:13px;color:var(--grigio);text-align:center;border-top:8px solid var(--fondo)}
+  footer a{color:var(--navy);font-weight:600}
+  .wa{display:inline-flex;align-items:center;gap:8px;margin-bottom:10px;background:#25D366;color:#fff !important;text-decoration:none;border-radius:22px;padding:0 16px;height:44px;font-weight:700}
+
+  /* foglio dal basso */
+  .velo{position:fixed;inset:0;background:rgba(6,11,38,.5);opacity:0;pointer-events:none;transition:opacity .2s;z-index:20}
+  .velo.aperto{opacity:1;pointer-events:auto}
+  .foglio{position:fixed;left:0;right:0;bottom:0;max-width:760px;margin:0 auto;background:var(--bianco);border-radius:22px 22px 0 0;z-index:21;transform:translateY(105%);transition:transform .26s cubic-bezier(.2,.8,.2,1);max-height:92svh;overflow-y:auto;overscroll-behavior:contain;padding:6px 18px calc(22px + env(safe-area-inset-bottom))}
+  .foglio.aperto{transform:none}
+  .f-testa{display:flex;align-items:center;justify-content:center;position:relative;height:30px}
+  .maniglia{width:40px;height:5px;border-radius:3px;background:var(--linea)}
+  .chiudi{position:absolute;right:-8px;top:-4px;width:44px;height:44px;display:grid;place-items:center;color:var(--grigio);font-size:26px;line-height:1}
+  .quando{display:flex;gap:12px;align-items:center;background:var(--navy);color:#fff;border-radius:14px;padding:12px 14px}
+  .quando .cal{background:var(--arancio);border-radius:10px;width:52px;text-align:center;padding:5px 0;flex:none}
+  .quando .cal small{display:block;font-size:10px;text-transform:uppercase;font-weight:700;letter-spacing:.5px}
+  .quando .cal b{font-family:var(--tit);font-size:22px;line-height:1.1}
+  .quando .testo b{display:block;text-transform:capitalize;font-family:var(--tit);font-size:17px}
+  .quando .testo span{font-size:13px;opacity:.8}
+  .etichetta{font-size:13px;font-weight:700;color:var(--navy);margin:20px 0 8px}
+  .scelte{display:grid;gap:8px}
+  .scelta{display:flex;align-items:center;gap:12px;border:1.5px solid var(--linea);border-radius:12px;padding:12px 14px;text-align:left;width:100%;min-height:56px;transition:border-color .12s,background .12s}
+  .scelta .pallino{width:20px;height:20px;border-radius:50%;border:2px solid #B9C0D2;flex:none;transition:border .12s}
+  .scelta.attiva{border-color:var(--arancio);background:var(--arancio-chiaro)}
+  .scelta.attiva .pallino{border:6px solid var(--arancio)}
+  .scelta .nome{font-weight:700;display:block}
+  .scelta .det{font-size:13px;color:var(--grigio)}
+  .scelta .prezzo{margin-left:auto;font-family:var(--tit);font-weight:700;font-size:17px;color:var(--navy);white-space:nowrap}
+  .due{grid-template-columns:1fr 1fr}
+  .due .scelta{justify-content:center;flex-direction:column;gap:2px;text-align:center}
+  .due .scelta .pallino{display:none}
+  .campo{display:block;margin-bottom:12px}
+  .campo span{display:block;font-size:13px;font-weight:600;color:var(--grigio);margin-bottom:5px}
+  .campo input,.campo textarea{width:100%;border:1.5px solid var(--linea);border-radius:10px;padding:12px;font:inherit;font-size:16px;background:#fff;color:var(--testo)}
+  .campo input:focus,.campo textarea:focus{outline:none;border-color:var(--arancio);box-shadow:0 0 0 3px rgba(255,122,24,.15)}
+  .nota{font-size:13px;color:#4A5470;background:var(--fondo);border-radius:10px;padding:11px 13px;margin-top:4px}
+  .consenso{display:flex;gap:10px;font-size:13px;margin-top:14px;align-items:flex-start;color:#4A5470}
+  .consenso input{width:22px;height:22px;flex:none;accent-color:var(--arancio)}
+  .consenso a{color:var(--navy)}
+  .invia{display:block;width:100%;margin-top:18px;background:var(--arancio);color:#fff;font-weight:800;font-size:17px;height:54px;border-radius:14px;box-shadow:0 6px 16px rgba(255,122,24,.3)}
+  .invia:disabled{opacity:.55;box-shadow:none}
+  .errore{color:#C0392B;font-size:14px;margin-top:10px;min-height:1em;text-align:center}
+  .esca{position:absolute;left:-9999px;width:1px;height:1px}
+  .fatto{text-align:center;padding:10px 4px 4px}
+  .fatto .spunta{width:68px;height:68px;border-radius:50%;background:var(--ok);color:#fff;display:grid;place-items:center;margin:6px auto 16px}
+  .fatto h2{font-family:var(--tit);font-size:24px;color:var(--navy);margin-bottom:10px}
+  .fatto p{color:#4A5470;margin-bottom:10px}
+  .prova{background:#FFF3CD;color:#7A5B00;font-size:12px;text-align:center;padding:6px}
+  @media (min-width:761px){ body{padding:24px 0} .app{border-radius:20px;overflow:hidden;box-shadow:0 10px 40px rgba(10,22,80,.12);min-height:auto} .barra{top:0} }
+  @media (prefers-reduced-motion:reduce){ *{transition:none!important;animation:none!important} }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="prova" id="avvisoProva" hidden>Anteprima: orari di esempio, nessuna prenotazione viene registrata.</div>
+  <header>
+    <div class="top">
+      <a href="/" aria-label="Atleta360, torna al sito" style="opacity:1"><img src="/logo-esteso-bianco.png" alt="Atleta360"></a>
+      <a href="/mental-coach-pallavolo">Come lavoro</a>
+    </div>
+    <div class="coach">
+      <img src="/danilo.jpg" alt="Danilo Puglisi">
+      <div>
+        <h1>Prenota il tuo incontro</h1>
+        <div class="chi">con Danilo Puglisi · mental coach per pallavoliste</div>
+      </div>
+    </div>
+    <div class="info"><span>50 minuti</span><span>Online o a Massa-Carrara</span><span>Da <b>45 €</b></span></div>
+  </header>
+
+  <div class="barra">
+    <button class="freccia" id="prima" aria-label="Settimana precedente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div class="mese" id="mese" aria-live="polite"></div>
+    <button class="oggi" id="btnOggi">Oggi</button>
+    <button class="freccia" id="dopo" aria-label="Settimana successiva"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+
+  <div class="griglia-box" id="griglia"></div>
+  <div class="legenda"><span><i style="background:var(--arancio-chiaro);border:1.5px solid var(--arancio)"></i>Libero: tocca per prenotare</span><span><i style="background:#E7EAF1"></i>Occupato</span></div>
+
+  <section class="percorsi">
+    <h2>Percorsi</h2>
+    <div class="p-riga"><b>Incontro singolo</b><span>1 incontro</span><em>45 €</em></div>
+    <div class="p-riga"><b>Primo set</b><span>4 incontri</span><em>160 €</em></div>
+    <div class="p-riga"><b>Partita intera</b><span>8 incontri</span><em>280 €</em></div>
+    <p class="p-nota">Stesso prezzo online o in presenza. Si paga prima del primo incontro. Se dopo il singolo prosegui con un percorso, i 45 € si scalano.</p>
+  </section>
+
+  <footer>
+    <a class="wa" href="https://wa.me/393770870217?text=Ciao%20Danilo%2C%20vorrei%20informazioni%20sugli%20incontri%20Atleta360." rel="noopener">Preferisci scrivermi? WhatsApp</a><br>
+    <a href="/#privacy">Informativa privacy</a> · <a href="/">atleta-360.com</a>
+  </footer>
+</div>
+
+<div class="velo" id="velo"></div>
+<div class="foglio" id="foglio" role="dialog" aria-modal="true" aria-label="Prenotazione">
+  <div class="f-testa"><div class="maniglia"></div><button class="chiudi" id="chiudi" aria-label="Chiudi">×</button></div>
+  <div id="contenutoFoglio"></div>
+</div>
+
+<script>
+{
+/* ================== DA CONFIGURARE ================== */
+// Indirizzo della Web App di Google Apps Script (finisce con /exec). Vuoto = anteprima con orari di esempio.
+const API_URL = "";
+const PRIVACY_URL = "/#privacy";
+/* ==================================================== */
+
+const PERCORSI = [
+  {id:"singolo", nome:"Incontro singolo", det:"1 incontro da 50 minuti", prezzo:"45 €"},
+  {id:"primo-set", nome:"Primo set", det:"4 incontri", prezzo:"160 €"},
+  {id:"partita-intera", nome:"Partita intera", det:"8 incontri", prezzo:"280 €"}
+];
+const MODALITA = [
+  {id:"online", nome:"Online", det:"Google Meet"},
+  {id:"presenza", nome:"In presenza", det:"Massa-Carrara"}
+];
+const GIORNI = ["dom","lun","mar","mer","gio","ven","sab"];
+const MESI = ["gennaio","febbraio","marzo","aprile","maggio","giugno","luglio","agosto","settembre","ottobre","novembre","dicembre"];
+const $ = s => document.querySelector(s);
+const prova = !API_URL;
+if (prova) $("#avvisoProva").hidden = false;
+
+let lunedi = lunediDi(new Date());
+let maxSettimane = 6;
+const scelta = {percorso:"singolo", modalita:"online"};
+let slotScelto = null;
+const memo = {};
+
+function lunediDi(d){ const x=new Date(d.getFullYear(),d.getMonth(),d.getDate()); x.setDate(x.getDate()-(x.getDay()+6)%7); return x; }
+function ymd(d){ return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+function piuGiorni(d,n){ const x=new Date(d); x.setDate(x.getDate()+n); return x; }
+function daYmd(s){ return new Date(s+"T12:00:00"); }
+function esc(s){ return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function ultimoLunedi(){ return piuGiorni(lunediDi(new Date()), 7*(maxSettimane-1)); }
+
+/* ---------- dati ---------- */
+async function caricaSettimana(lun, forza){
+  const k = ymd(lun);
+  if (!forza && memo[k] && Date.now()-memo[k].t < 60e3) return memo[k].d;
+  let d;
+  if (prova) d = finti(lun);
+  else {
+    const r = await fetch(API_URL+"?azione=slot&settimana="+k);
+    if (!r.ok) throw new Error("rete");
+    d = await r.json();
+    if (d.errore) throw new Error(d.errore);
+  }
+  memo[k] = {t:Date.now(), d};
+  return d;
+}
+function finti(lun){
+  const oggi = new Date(), giorni=[];
+  for (let i=0;i<7;i++){
+    const d = piuGiorni(lun,i), dow=d.getDay(), slot=[];
+    const ore = dow>=1&&dow<=5 ? [15,16,17,18,19] : dow===6 ? [9,10,11,12] : [];
+    for (const h of ore){
+      const inizio = new Date(d.getFullYear(),d.getMonth(),d.getDate(),h,0);
+      if (inizio - oggi < 24*3600e3) continue;
+      slot.push({ora:String(h).padStart(2,"0")+":00", iso:inizio.toISOString(), stato: ((d.getDate()*7+h*3)%5)===0?"occupato":"libero"});
+    }
+    giorni.push({data:ymd(d), slot});
+  }
+  return {giorni, settimaneAvanti:6};
+}
+
+/* ---------- griglia ---------- */
+function testata(){
+  const fine = piuGiorni(lunedi,6);
+  $("#mese").textContent = lunedi.getMonth()===fine.getMonth()
+    ? MESI[lunedi.getMonth()]+" "+lunedi.getFullYear()
+    : MESI[lunedi.getMonth()].slice(0,3)+" – "+MESI[fine.getMonth()].slice(0,3)+" "+fine.getFullYear();
+  const corrente = ymd(lunedi)===ymd(lunediDi(new Date()));
+  $("#prima").disabled = corrente;
+  $("#btnOggi").disabled = corrente;
+  $("#dopo").disabled = lunedi >= ultimoLunedi();
+}
+async function disegna(forza){
+  testata();
+  const box = $("#griglia");
+  if (!box.firstChild || box.querySelector(".vuoto-sett")) box.innerHTML = '<div class="carica"><div class="rotella"></div>Cerco gli orari liberi…</div>';
+  else box.classList.add("cambia");
+  const questo = ymd(lunedi);
+  let dati;
+  try { dati = await caricaSettimana(lunedi, forza); }
+  catch(e){ box.classList.remove("cambia"); box.innerHTML = '<div class="vuoto-sett">Non riesco a leggere il calendario in questo momento.<br><button id="riprova">Riprova</button></div>'; $("#riprova").onclick=()=>disegna(true); return; }
+  if (questo !== ymd(lunedi)) return; // nel frattempo si è cambiata settimana
+  box.classList.remove("cambia");
+  if (dati.settimaneAvanti){ maxSettimane = dati.settimaneAvanti; testata(); }
+
+  const giorni = dati.giorni.filter(g => g.slot.length || daYmd(g.data).getDay()!==0);
+  const ore = [...new Set(dati.giorni.flatMap(g=>g.slot.map(s=>s.ora)))].sort();
+  if (!dati.giorni.some(g=>g.slot.some(s=>s.stato==="libero"))){
+    box.innerHTML = '<div class="vuoto-sett">'+(ore.length?"Questa settimana è al completo.":"Nessun orario disponibile in questa settimana.")+
+      (lunedi < ultimoLunedi() ? '<br><button id="vaiDopo">Guarda la settimana dopo ›</button>' : '')+'</div>';
+    const b = $("#vaiDopo"); if (b) b.onclick = () => vai(1);
+    return;
+  }
+  const colonne = "42px repeat("+giorni.length+",minmax(0,1fr))";
+  const oggiStr = ymd(new Date());
+  let h = '<div class="intest" style="grid-template-columns:'+colonne+'"><div></div>';
+  for (const g of giorni){
+    const d = daYmd(g.data);
+    const cls = g.data===oggiStr ? "oggi-col" : (!g.slot.some(s=>s.stato==="libero") ? "chiuso" : "");
+    h += '<div class="'+cls+'"><div class="gs">'+GIORNI[d.getDay()]+'</div><div class="gn">'+d.getDate()+'</div></div>';
+  }
+  h += '</div><div class="corpo" style="grid-template-columns:'+colonne+'">';
+  let prec = null;
+  for (const ora of ore){
+    const hh = Number(ora.slice(0,2));
+    if (prec!==null && hh-prec>1) h += '<div class="stacco" aria-hidden="true"></div>';
+    prec = hh;
+    h += '<div class="ora">'+ora+'</div>';
+    for (const g of giorni){
+      const s = g.slot.find(x=>x.ora===ora);
+      if (!s) h += '<div class="cella"></div>';
+      else if (s.stato==="libero") h += '<div class="cella"><button class="slot libero" data-iso="'+esc(s.iso)+'" data-data="'+esc(g.data)+'" data-ora="'+esc(ora)+'" aria-label="Prenota '+esc(g.data)+' alle '+esc(ora)+'">'+esc(ora)+'</button></div>';
+      else h += '<div class="cella"><div class="slot occupato" title="Occupato"></div></div>';
+    }
+  }
+  box.innerHTML = h+'</div>';
+  box.querySelectorAll(".slot.libero").forEach(b => b.onclick = () => { b.classList.add("scelto"); apri(b.dataset); });
+  // prepara la settimana dopo per uno scorrimento immediato
+  if (lunedi < ultimoLunedi()) caricaSettimana(piuGiorni(lunedi,7)).catch(()=>{});
+}
+function vai(n){ lunedi = piuGiorni(lunedi, 7*n); disegna(); }
+$("#prima").onclick = () => vai(-1);
+$("#dopo").onclick = () => vai(1);
+$("#btnOggi").onclick = () => { lunedi = lunediDi(new Date()); disegna(); };
+let x0=null, y0=null;
+$("#griglia").addEventListener("touchstart", e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, {passive:true});
+$("#griglia").addEventListener("touchend", e => {
+  if (x0===null) return;
+  const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0=null;
+  if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy)*1.5){ if (dx<0 && !$("#dopo").disabled) vai(1); if (dx>0 && !$("#prima").disabled) vai(-1); }
+});
+
+/* ---------- foglio di prenotazione ---------- */
+function apri(s){
+  slotScelto = s;
+  const d = daYmd(s.data);
+  const [hh,mm] = s.ora.split(":").map(Number);
+  const fine = String(hh + Math.floor((mm+50)/60)).padStart(2,"0")+":"+String((mm+50)%60).padStart(2,"0");
+  const giornoLungo = d.toLocaleDateString("it-IT",{weekday:"long", day:"numeric", month:"long"});
+  $("#contenutoFoglio").innerHTML = `
+    <div class="quando">
+      <div class="cal"><small>${GIORNI[d.getDay()]}</small><b>${d.getDate()}</b></div>
+      <div class="testo"><b>${esc(giornoLungo)}</b><span>${esc(s.ora)} – ${fine} · 50 minuti</span></div>
+    </div>
+    <div class="etichetta">Scegli il percorso</div>
+    <div class="scelte" id="sPercorso" role="radiogroup">${PERCORSI.map(p=>`
+      <button type="button" role="radio" aria-checked="${p.id===scelta.percorso}" class="scelta ${p.id===scelta.percorso?"attiva":""}" data-v="${p.id}">
+        <span class="pallino"></span><span><span class="nome">${p.nome}</span><span class="det">${p.det}</span></span><span class="prezzo">${p.prezzo}</span>
+      </button>`).join("")}</div>
+    <div class="etichetta">Dove</div>
+    <div class="scelte due" id="sModalita" role="radiogroup">${MODALITA.map(m=>`
+      <button type="button" role="radio" aria-checked="${m.id===scelta.modalita}" class="scelta ${m.id===scelta.modalita?"attiva":""}" data-v="${m.id}"><span class="pallino"></span><span class="nome">${m.nome}</span><span class="det">${m.det}</span></button>`).join("")}</div>
+    <form id="modulo" novalidate>
+      <div class="etichetta">I tuoi dati</div>
+      <label class="campo"><span>Nome e cognome di chi prenota</span><input name="nome" autocomplete="name" required></label>
+      <label class="campo"><span>Email (ti arriva qui l'invito)</span><input name="email" type="email" autocomplete="email" inputmode="email" required></label>
+      <label class="campo"><span>Telefono</span><input name="telefono" type="tel" autocomplete="tel" inputmode="tel" required></label>
+      <label class="campo"><span>Nome dell'atleta e anno di nascita</span><input name="atleta" placeholder="es. Giulia, 2012"></label>
+      <label class="campo"><span>Ruolo, squadra, cosa vorresti migliorare (facoltativo)</span><textarea name="note" rows="3"></textarea></label>
+      <input class="esca" name="sito_web" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="nota">Il pagamento si fa prima del primo incontro: dopo la prenotazione ti scrivo con i dati per pagare.</div>
+      <label class="consenso"><input type="checkbox" name="privacy" required><span>Ho letto l'<a href="${PRIVACY_URL}" target="_blank" rel="noopener">informativa privacy</a> e, se l'atleta è minorenne, prenoto come genitore o tutore.</span></label>
+      <button class="invia" type="submit">Conferma la prenotazione</button>
+      <div class="errore" id="errore" role="alert"></div>
+    </form>`;
+  for (const [id,chiave] of [["#sPercorso","percorso"],["#sModalita","modalita"]]){
+    $(id).querySelectorAll(".scelta").forEach(b => b.onclick = () => {
+      scelta[chiave] = b.dataset.v;
+      $(id).querySelectorAll(".scelta").forEach(x => { x.classList.toggle("attiva", x===b); x.setAttribute("aria-checked", x===b); });
+    });
+  }
+  $("#modulo").onsubmit = invia;
+  $("#velo").classList.add("aperto"); $("#foglio").classList.add("aperto");
+  $("#foglio").scrollTop = 0;
+}
+function chiudi(){
+  $("#velo").classList.remove("aperto"); $("#foglio").classList.remove("aperto");
+  document.querySelectorAll(".slot.scelto").forEach(b=>b.classList.remove("scelto"));
+}
+$("#velo").onclick = chiudi;
+$("#chiudi").onclick = chiudi;
+document.addEventListener("keydown", e => { if (e.key==="Escape") chiudi(); });
+
+async function invia(e){
+  e.preventDefault();
+  const f = e.target, err = $("#errore"); err.textContent = "";
+  const dati = Object.fromEntries(new FormData(f));
+  if (!dati.nome.trim()) return err.textContent = "Scrivi il tuo nome.";
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(dati.email.trim())) return err.textContent = "Controlla l'email.";
+  if (dati.telefono.replace(/\D/g,"").length < 8) return err.textContent = "Controlla il numero di telefono.";
+  if (!f.privacy.checked) return err.textContent = "Serve la spunta sull'informativa privacy.";
+  const btn = f.querySelector(".invia"); btn.disabled = true; btn.textContent = "Prenoto…";
+  const corpo = {azione:"prenota", iso:slotScelto.iso, percorso:scelta.percorso, modalita:scelta.modalita,
+    nome:dati.nome.trim(), email:dati.email.trim(), telefono:dati.telefono.trim(), atleta:(dati.atleta||"").trim(),
+    note:(dati.note||"").trim(), sito:dati.sito_web||"", privacy:true};
+  try{
+    let j;
+    if (prova){ await new Promise(r=>setTimeout(r,700)); j={ok:true}; }
+    else {
+      // text/plain evita la richiesta preliminare CORS, che Apps Script non gestisce
+      const r = await fetch(API_URL,{method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify(corpo)});
+      j = await r.json();
+    }
+    if (!j.ok){
+      btn.disabled=false; btn.textContent="Conferma la prenotazione";
+      err.textContent = j.errore || "Qualcosa non ha funzionato, riprova.";
+      if (j.codice==="preso"){ delete memo[ymd(lunedi)]; disegna(true); }
+      return;
+    }
+    delete memo[ymd(lunedi)];
+    const p = PERCORSI.find(x=>x.id===corpo.percorso);
+    const d = daYmd(slotScelto.data).toLocaleDateString("it-IT",{weekday:"long",day:"numeric",month:"long"});
+    $("#contenutoFoglio").innerHTML = `<div class="fatto">
+      <div class="spunta"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+      <h2>Prenotazione ricevuta</h2>
+      <p><b>${esc(d)}, ore ${esc(slotScelto.ora)}</b><br>${esc(p.nome)} · ${corpo.modalita==="online"?"online":"in presenza a Massa-Carrara"}</p>
+      <p>Ti arriva a <b>${esc(corpo.email)}</b> l'invito del calendario${corpo.modalita==="online"?" con il link della videochiamata":""}, poi ti scrivo con i dati per il pagamento.</p>
+      <p>A presto,<br>Danilo · Atleta360</p>
+      <button class="invia" id="fatto">Fatto</button></div>`;
+    $("#fatto").onclick = () => { chiudi(); disegna(true); };
+  } catch(_){
+    btn.disabled=false; btn.textContent="Conferma la prenotazione";
+    err.textContent = "Connessione assente o lenta, riprova tra poco.";
+  }
+}
+
+disegna();
+}
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>
