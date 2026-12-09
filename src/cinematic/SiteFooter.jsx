@@ -58,6 +58,7 @@ export default function SiteFooter({ onOpenPrivacy }) {
           <a href="/mental-coach-pallavolo">Mental coach per la pallavolo</a>
           <a href="/mental-coach-pallavolo-toscana">Mental coach in Toscana</a>
           <a href="/guide">Guide per atlete e genitori</a>
+          <a href="/prenota">Prenota un incontro</a>
         </nav>
 
         <div className="a360-footer-col">

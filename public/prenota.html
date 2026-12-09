@@ -133,6 +133,9 @@
   .consenso a{color:var(--navy)}
   .invia{display:block;width:100%;margin-top:18px;background:var(--arancio);color:#fff;font-weight:800;font-size:17px;height:54px;border-radius:14px;box-shadow:0 6px 16px rgba(255,122,24,.3)}
   .invia:disabled{opacity:.55;box-shadow:none}
+  a.invia{text-decoration:none;text-align:center;line-height:54px}
+  .invia.secondario{background:#fff;color:var(--navy);border:1.5px solid var(--linea);box-shadow:none}
+  .pagato{background:#E7F6EE;color:#14663A;font-size:14px;text-align:center;padding:10px 14px;font-weight:600}
   .errore{color:#C0392B;font-size:14px;margin-top:10px;min-height:1em;text-align:center}
   .esca{position:absolute;left:-9999px;width:1px;height:1px}
   .fatto{text-align:center;padding:10px 4px 4px}
@@ -146,6 +149,7 @@
 </head>
 <body>
 <div class="app">
+  <div class="pagato" id="avvisoPagato" hidden>Pagamento ricevuto, grazie! La ricevuta di Stripe arriva via mail. Ci vediamo all'incontro.</div>
   <div class="prova" id="avvisoProva" hidden>Anteprima: orari di esempio, nessuna prenotazione viene registrata.</div>
   <header>
     <div class="top">
@@ -214,6 +218,7 @@ const MESI = ["gennaio","febbraio","marzo","aprile","maggio","giugno","luglio","
 const $ = s => document.querySelector(s);
 const prova = !API_URL;
 if (prova) $("#avvisoProva").hidden = false;
+if (/[?&]pagato=1/.test(location.search)) $("#avvisoPagato").hidden = false;
 
 let lunedi = lunediDi(new Date());
 let maxSettimane = 6;
@@ -413,9 +418,11 @@ async function invia(e){
       <div class="spunta"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
       <h2>Prenotazione ricevuta</h2>
       <p><b>${esc(d)}, ore ${esc(slotScelto.ora)}</b><br>${esc(p.nome)} · ${corpo.modalita==="online"?"online":"in presenza a Massa-Carrara"}</p>
-      <p>Ti arriva a <b>${esc(corpo.email)}</b> l'invito del calendario${corpo.modalita==="online"?" con il link della videochiamata":""}, poi ti scrivo con i dati per il pagamento.</p>
+      <p>Ti arriva a <b>${esc(corpo.email)}</b> l'invito del calendario${corpo.modalita==="online"?" con il link della videochiamata":""}${j.pagamento?" e una mail con il link per pagare":""}.</p>
+      ${j.pagamento ? `<a class="invia paga" href="${esc(j.pagamento)}" rel="noopener">Paga ora · ${esc(j.prezzo||p.prezzo)}</a>
+      <p class="p-nota" style="text-align:center">Pagamento sicuro con Stripe. Puoi farlo anche dopo, dalla mail.</p>` : ""}
       <p>A presto,<br>Danilo · Atleta360</p>
-      <button class="invia" id="fatto">Fatto</button></div>`;
+      <button class="invia ${j.pagamento?"secondario":""}" id="fatto">Fatto</button></div>`;
     $("#fatto").onclick = () => { chiudi(); disegna(true); };
   } catch(_){
     btn.disabled=false; btn.textContent="Conferma la prenotazione";
