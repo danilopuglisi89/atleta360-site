@@ -2,6 +2,11 @@
 
 Voci brevi, la più recente in cima.
 
+## 2026-12-10 — Pagina /link (link in bio di @atleta360.volley)
+`public/link.html`, statica come `/prenota` (ok di Danilo 10/12: « Sul sito: atleta-360.com/link »). Quattro bottoni con utm
+`utm_source=instagram&utm_medium=bio&utm_campaign=linkinbio&utm_content=prenota|test-atlete|genitori|societa`: prenota, app (test), prenota genitori, home.
+Nessun registro visite (come /prenota): i clic si leggono dagli utm. Online, 200, i 4 link rispondono 200. La bio di Instagram la cambia la chat principale.
+
 ## 2026-12-04 — Tolto il −30% di lancio; guida « cambiare squadra » pubblicata
 Danilo: niente prezzo di lancio, prezzi pieni 45/160/280 €, incontri a pagamento da gennaio 2027. Riquadro e FAQ tolti e ripubblicati.
 Bozza `guide/figlia-vuole-cambiare-squadra-pallavolo.md` pubblicata col suo ok (online, 200). Kit consulenze in `../consulenze/`.
