@@ -119,6 +119,7 @@
   .scelta.attiva .pallino{border:6px solid var(--arancio)}
   .scelta .nome{font-weight:700;display:block}
   .scelta .det{font-size:13px;color:var(--grigio)}
+  .oasi{margin:14px 0 0;padding:12px 14px;border-radius:14px;background:var(--arancio-chiaro);color:var(--navy);font-size:15px;line-height:1.4}
   .scelta .prezzo{margin-left:auto;font-family:var(--tit);font-weight:700;font-size:17px;color:var(--navy);white-space:nowrap}
   .due{grid-template-columns:1fr 1fr}
   .due .scelta{justify-content:center;flex-direction:column;gap:2px;text-align:center}
@@ -163,6 +164,7 @@
         <div class="chi">con Danilo Puglisi · mental coach per pallavoliste</div>
       </div>
     </div>
+    <div class="oasi" id="avvisoOasi" hidden><b>Atlete Oasi Volley</b>: la consulenza di 45 minuti per voi è gratuita, grazie all'accordo con la società. Scegli un orario libero.</div>
     <div class="info"><span>50 minuti</span><span>Online o a Massa-Carrara</span><span>Da <b>45 €</b></span></div>
   </header>
 
@@ -213,6 +215,13 @@ const MODALITA = [
   {id:"online", nome:"Online", det:"Google Meet"},
   {id:"presenza", nome:"In presenza", det:"Massa-Carrara"}
 ];
+// 11/12: chi arriva dal link del gruppo WhatsApp di Oasi Volley (app.danilopuglisi.com/l/oasi) ha la consulenza gratuita di 45
+// minuti. Il riconoscimento resta per la visita (sessionStorage), anche se la pagina si ricarica senza parametri.
+const Q = new URLSearchParams(location.search);
+const FONTE = (Q.get("utm_campaign") || sessionStorage.getItem("a360_fonte") || "").replace(/[^a-z0-9_-]/gi,"").slice(0,40);
+if (FONTE) sessionStorage.setItem("a360_fonte", FONTE);
+const OASI = FONTE === "oasi_volley";
+if (OASI) PERCORSI.splice(0, PERCORSI.length, {id:"oasi", nome:"Consulenza Oasi Volley", det:"1 incontro da 45 minuti", prezzo:"Gratuita", minuti:45});
 const GIORNI = ["dom","lun","mar","mer","gio","ven","sab"];
 const MESI = ["gennaio","febbraio","marzo","aprile","maggio","giugno","luglio","agosto","settembre","ottobre","novembre","dicembre"];
 const $ = s => document.querySelector(s);
@@ -222,7 +231,12 @@ if (/[?&]pagato=1/.test(location.search)) $("#avvisoPagato").hidden = false;
 
 let lunedi = lunediDi(new Date());
 let maxSettimane = 6;
-const scelta = {percorso:"singolo", modalita:"online"};
+const scelta = {percorso:PERCORSI[0].id, modalita:"online"};
+if (OASI){
+  $("#avvisoOasi").hidden = false;
+  $(".info").innerHTML = "<span>45 minuti</span><span>Online o a Massa-Carrara</span><span><b>Gratuita</b></span>";
+  $(".percorsi").hidden = true;
+}
 let slotScelto = null;
 const memo = {};
 
@@ -339,14 +353,15 @@ function apri(s){
   slotScelto = s;
   const d = daYmd(s.data);
   const [hh,mm] = s.ora.split(":").map(Number);
-  const fine = String(hh + Math.floor((mm+50)/60)).padStart(2,"0")+":"+String((mm+50)%60).padStart(2,"0");
+  const min = PERCORSI[0].minuti || 50;
+  const fine = String(hh + Math.floor((mm+min)/60)).padStart(2,"0")+":"+String((mm+min)%60).padStart(2,"0");
   const giornoLungo = d.toLocaleDateString("it-IT",{weekday:"long", day:"numeric", month:"long"});
   $("#contenutoFoglio").innerHTML = `
     <div class="quando">
       <div class="cal"><small>${GIORNI[d.getDay()]}</small><b>${d.getDate()}</b></div>
-      <div class="testo"><b>${esc(giornoLungo)}</b><span>${esc(s.ora)} – ${fine} · 50 minuti</span></div>
+      <div class="testo"><b>${esc(giornoLungo)}</b><span>${esc(s.ora)} – ${fine} · ${min} minuti</span></div>
     </div>
-    <div class="etichetta">Scegli il percorso</div>
+    <div class="etichetta">${OASI ? "La tua consulenza" : "Scegli il percorso"}</div>
     <div class="scelte" id="sPercorso" role="radiogroup">${PERCORSI.map(p=>`
       <button type="button" role="radio" aria-checked="${p.id===scelta.percorso}" class="scelta ${p.id===scelta.percorso?"attiva":""}" data-v="${p.id}">
         <span class="pallino"></span><span><span class="nome">${p.nome}</span><span class="det">${p.det}</span></span><span class="prezzo">${p.prezzo}</span>
@@ -362,7 +377,7 @@ function apri(s){
       <label class="campo"><span>Nome dell'atleta e anno di nascita</span><input name="atleta" placeholder="es. Giulia, 2012"></label>
       <label class="campo"><span>Ruolo, squadra, cosa vorresti migliorare (facoltativo)</span><textarea name="note" rows="3"></textarea></label>
       <input class="esca" name="sito_web" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <div class="nota">Il pagamento si fa prima del primo incontro: dopo la prenotazione ti scrivo con i dati per pagare.</div>
+      <div class="nota">${OASI ? "Per le atlete di Oasi Volley l'incontro è gratuito: non devi pagare niente." : "Il pagamento si fa prima del primo incontro: dopo la prenotazione ti scrivo con i dati per pagare."}</div>
       <label class="consenso"><input type="checkbox" name="privacy" required><span>Ho letto l'<a href="${PRIVACY_URL}" target="_blank" rel="noopener">informativa privacy</a> e, se l'atleta è minorenne, prenoto come genitore o tutore.</span></label>
       <button class="invia" type="submit">Conferma la prenotazione</button>
       <div class="errore" id="errore" role="alert"></div>
@@ -396,7 +411,7 @@ async function invia(e){
   const btn = f.querySelector(".invia"); btn.disabled = true; btn.textContent = "Prenoto…";
   const corpo = {azione:"prenota", iso:slotScelto.iso, percorso:scelta.percorso, modalita:scelta.modalita,
     nome:dati.nome.trim(), email:dati.email.trim(), telefono:dati.telefono.trim(), atleta:(dati.atleta||"").trim(),
-    note:(dati.note||"").trim(), sito:dati.sito_web||"", privacy:true};
+    note:(dati.note||"").trim(), sito:dati.sito_web||"", privacy:true, fonte:FONTE};
   try{
     let j;
     if (prova){ await new Promise(r=>setTimeout(r,700)); j={ok:true}; }
